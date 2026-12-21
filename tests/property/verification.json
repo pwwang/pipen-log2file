@@ -1,0 +1,61 @@
+{
+ "repo": "pipen-log2file",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.33,
+  "tail": "......                                                                   [100%]\n============================= slowest 5 durations ==============================\n0.53s call     tests/property/test_properties.py::test_proc_done_clears_statuses_without_duplicate_log_or_unawaited_coroutine\n0.10s call     tests/property/test_properties.py::test_on_init_applies_missing_default_plugin_options\n0.10s call     tests/property/test_properties.py::test_on_init_preserves_preset_plugin_options\n0.10s call     tests/property/test_properties.py::test_latest_logfile_symlink_resolves_from_any_workdir_form\n0.04s call     tests/property/test_properties.py::test_rich_markup_filter_strips_tags_after_interpolation\n6 passed in 1.10s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_properties.py::test_rich_markup_filter_strips_tags_after_interpolation",
+   "pre_fix_commit": "636f256f1e7deee8fd9fb8a149d9828b5e799fbb",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_proc_done_clears_statuses_without_duplicate_log_or_unawaited_coroutine",
+   "pre_fix_commit": "d329f8da0377eeb92e37c2a2550274d07055332c",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_on_init_applies_missing_default_plugin_options",
+   "pre_fix_commit": "e84b4d10f3902b41c36822176c45650cd581c4d2",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "=========================== short test summary info ============================\nFAILED tests/property/test_properties.py::test_on_init_applies_missing_default_plugin_options\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.09s"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_on_init_preserves_preset_plugin_options",
+   "pre_fix_commit": "f4887c5ebe01c720901d728bd8cbf54e4b39db0e",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_latest_logfile_symlink_resolves_from_any_workdir_form",
+   "pre_fix_commit": "26f0d57e7cc2df81b61d100a51171e3491f51304",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "=========================== short test summary info ============================\nERROR tests/property/test_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_plugin_init_priority_defers_to_runtime_config_resolution",
+   "pre_fix_commit": "37052a6ffabb5fec5142336243c30bba7f191287",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "=========================== short test summary info ============================\nFAILED tests/property/test_properties.py::test_plugin_init_priority_defers_to_runtime_config_resolution\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.20s"
+  }
+ ],
+ "errors": []
+}
