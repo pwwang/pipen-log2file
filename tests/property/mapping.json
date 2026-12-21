@@ -1,0 +1,121 @@
+{
+ "repo": "pipen-log2file",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_properties.py::test_rich_markup_filter_strips_tags_after_interpolation",
+   "invariant": "Stripping rich markup from a log record equals stripping rich markup from the fully interpolated message, with record args cleared, so markup introduced or closed by %-substitution is removed too.",
+   "primary_fix": "07750bc2f3615d30530d39b23de8a5e5fa0c3526",
+   "fix_commits": [
+    "07750bc2f3615d30530d39b23de8a5e5fa0c3526"
+   ],
+   "pre_fix_commit": "636f256f1e7deee8fd9fb8a149d9828b5e799fbb",
+   "demonstrated": "confirmed: ERRORED at pre-fix 636f256f1e"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_proc_done_clears_statuses_without_duplicate_log_or_unawaited_coroutine",
+   "invariant": "Finishing a process clears job statuses, resets the update timer, detaches the xqute handler, and emits no duplicate status message or unawaited-coroutine warning.",
+   "primary_fix": "a6e466085cd8a88e23ab85707ad3f83dde7d61cf",
+   "fix_commits": [
+    "a6e466085cd8a88e23ab85707ad3f83dde7d61cf"
+   ],
+   "pre_fix_commit": "d329f8da0377eeb92e37c2a2550274d07055332c",
+   "demonstrated": "confirmed: ERRORED at pre-fix d329f8da03"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_on_init_applies_missing_default_plugin_options",
+   "invariant": "on_init fills every missing log2file default plugin option while preserving all unrelated pre-existing plugin options and their values exactly.",
+   "primary_fix": "ba8a1cf3bef5c73029f53261e6f3d6d620d60b34",
+   "fix_commits": [
+    "ba8a1cf3bef5c73029f53261e6f3d6d620d60b34"
+   ],
+   "pre_fix_commit": "e84b4d10f3902b41c36822176c45650cd581c4d2",
+   "demonstrated": "confirmed: FAILED at pre-fix e84b4d10f3"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_on_init_preserves_preset_plugin_options",
+   "invariant": "on_init uses pre-set log2file plugin options unchanged (configuration/command-line wins) and only supplies defaults for options that are absent.",
+   "primary_fix": "b83a028426a3a0a7829e2a24918ed39e14d0f4e5",
+   "fix_commits": [
+    "b83a028426a3a0a7829e2a24918ed39e14d0f4e5"
+   ],
+   "pre_fix_commit": "f4887c5ebe01c720901d728bd8cbf54e4b39db0e",
+   "demonstrated": "confirmed: ERRORED at pre-fix f4887c5ebe"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_latest_logfile_symlink_resolves_from_any_workdir_form",
+   "invariant": "on_init creates run-latest.log as a relative symlink that resolves to the current run logfile for both relative and absolute pipeline workdirs and varied pipeline names.",
+   "primary_fix": "46f80b3d42f31a5d2af104b890153c9219086b83",
+   "fix_commits": [
+    "46f80b3d42f31a5d2af104b890153c9219086b83"
+   ],
+   "pre_fix_commit": "26f0d57e7cc2df81b61d100a51171e3491f51304",
+   "demonstrated": "confirmed: ERRORED at pre-fix 26f0d57e7c"
+  },
+  {
+   "nodeid": "tests/property/test_properties.py::test_plugin_init_priority_defers_to_runtime_config_resolution",
+   "invariant": "The log2file plugin registers a high init priority (at least 1000) so on_init runs after runtime pipeline configuration plugins such as pipen-args resolve the pipeline name and workdir.",
+   "primary_fix": "8b6997f4f135496893040dd752e1917695040ef6",
+   "fix_commits": [
+    "8b6997f4f135496893040dd752e1917695040ef6"
+   ],
+   "pre_fix_commit": "37052a6ffabb5fec5142336243c30bba7f191287",
+   "demonstrated": "confirmed: FAILED at pre-fix 37052a6ffa"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "07750bc2f3615d30530d39b23de8a5e5fa0c3526",
+   "date": "2025-12-09",
+   "subject": "fix: improve rich tag removal in logging by handling message interpolation",
+   "module": "pipen_log2file.py",
+   "kind": "code",
+   "test": "tests/property/test_properties.py::test_rich_markup_filter_strips_tags_after_interpolation",
+   "reason": null
+  },
+  {
+   "sha": "a6e466085cd8a88e23ab85707ad3f83dde7d61cf",
+   "date": "2025-12-05",
+   "subject": "fix: comment out potential duplicate logging in on_proc_done method",
+   "module": "pipen_log2file.py",
+   "kind": "code",
+   "test": "tests/property/test_properties.py::test_proc_done_clears_statuses_without_duplicate_log_or_unawaited_coroutine",
+   "reason": null
+  },
+  {
+   "sha": "b83a028426a3a0a7829e2a24918ed39e14d0f4e5",
+   "date": "2025-08-14",
+   "subject": "fix: update default options for log2file plugin configuration to avoid overriding arguments passed by configuration file or command line",
+   "module": "pipen_log2file.py",
+   "kind": "code",
+   "test": "tests/property/test_properties.py::test_on_init_preserves_preset_plugin_options",
+   "reason": null
+  },
+  {
+   "sha": "46f80b3d42f31a5d2af104b890153c9219086b83",
+   "date": "2025-03-04",
+   "subject": "fix: update symlink creation to use absolute path for logfile",
+   "module": "pipen_log2file.py",
+   "kind": "code",
+   "test": "tests/property/test_properties.py::test_latest_logfile_symlink_resolves_from_any_workdir_form",
+   "reason": null
+  },
+  {
+   "sha": "8b6997f4f135496893040dd752e1917695040ef6",
+   "date": "2023-07-24",
+   "subject": "\ud83d\udc1b Fix wrong working directory used when a different pipeline name passed via pipen-args (#1)",
+   "module": "pipen_log2file.py",
+   "kind": "code",
+   "test": "tests/property/test_properties.py::test_plugin_init_priority_defers_to_runtime_config_resolution",
+   "reason": null
+  },
+  {
+   "sha": "ba8a1cf3bef5c73029f53261e6f3d6d620d60b34",
+   "date": "2023-04-13",
+   "subject": "\ud83d\udc1b Fix default config values not working",
+   "module": "pipen_log2file.py",
+   "kind": "code",
+   "test": "tests/property/test_properties.py::test_on_init_applies_missing_default_plugin_options",
+   "reason": null
+  }
+ ]
+}
